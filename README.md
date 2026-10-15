@@ -24,6 +24,21 @@ npm run preview
 - Descargas y publicaciones de versiones, con notas Markdown y archivos por plataforma.
 - `/admin`: edición de borradores/publicaciones, imágenes dentro del texto, portada, carga de archivos y gestión del estado de bugs.
 - Soporte: reportes asociados al usuario, pasos de reproducción y capturas privadas.
+- Publicaciones: tarjetas recientes, categorías y páginas completas con banner y autor. Editor visual exclusivo para administradores con formato por selección y secciones de texto/imágenes.
+
+## Redactar publicaciones
+
+Entra a **Publicaciones → Nueva publicación** con tu cuenta de administrador. Añade banner, título, subtítulo opcional, descripción y categoría. La cabecera mantiene la estructura de `screenshots/1.png`; la firma usa el nickname del autor al crear el artículo.
+
+Cada sección puede mostrar solo texto, imagen a izquierda/derecha/arriba/abajo o solo imagen. Puedes añadir, duplicar, eliminar y reordenar secciones. Sus controles de imagen ajustan ancho, proporción, encuadre, ajuste, pie, texto alternativo y alineación vertical. Las composiciones laterales se apilan en móvil.
+
+Selecciona palabras en el editor para aplicar fuente, tamaño, color, negrita, cursiva, subrayado, tachado o resaltado. La alineación se aplica a los párrafos seleccionados; «Seleccionar párrafo» y «Seleccionar todo» ayudan a ampliar la selección. También se admiten títulos, listas, enlaces, citas, código, separadores, tablas con filas/columnas editables e imágenes dentro del texto. Puedes pegar o arrastrar imágenes. Las imágenes admiten PNG/JPG/WebP/GIF de hasta 10 MB.
+
+**Guardar borrador** guarda en InsForge sin mostrar la página a los lectores. **Vista previa** reproduce el diseño del artículo antes de publicarlo. **Publicar** lo añade a la página pública. Los administradores pueden editarlo, retirarlo a borrador o eliminarlo. El editor conserva una copia local de cambios sin guardar por cuenta/publicación y ofrece recuperarla al volver; el guardado definitivo requiere usar los botones de guardar. Las revisiones evitan sobrescribir cambios guardados por otro administrador.
+
+`backend/006_publications.sql` crea `ie_posts`, su firma de autor, control de revisiones y permisos. Los lectores solo consultan artículos publicados; las escrituras requieren administración. El contenido enriquecido se guarda como documentos estructurados y se sanea al mostrarse. Las imágenes usan el bucket público `ie-media`, como las portadas de versiones.
+
+`scripts/test-publications.mjs` comprueba con InsForge y Playwright: permisos, formato de palabras/párrafos, tablas, imágenes, secciones, recuperación local, borradores, publicación, revisión, diseño móvil, retirada y eliminación. Usa `INSFORGE_API_KEY`, la configuración de `.env.local` y el servidor local en el puerto 5173. Elimina sus datos temporales al terminar.
 
 La integración del nickname con Godot queda preparada en los datos; el juego todavía no consume esta API.
 
@@ -42,6 +57,10 @@ No se concede acceso por ser el primer usuario. El registro de un correo sin ver
 Para publicar: abre `/admin`, crea una versión, escribe título, identificador y descripción, redacta las notas, inserta imágenes y adjunta archivos. Guarda como borrador o elige «Publicada». Si una carga falla, la versión queda en borrador; vuelve a editarla y revisa los archivos antes de publicar. Los archivos del juego y las imágenes editoriales están en buckets públicos: no subas contenido confidencial a esos buckets, incluso en borradores.
 
 ## Backend y seguridad
+
+Las versiones guardan `download_count` (inicia en cero). Cada clic en un archivo publicado registra una solicitud mediante `ie_register_download`, que incrementa el total de forma atómica y devuelve la URL del archivo. El panel de administración muestra la suma de todos los archivos de cada versión. El conteo comienza al aplicar `backend/005_download_counts.sql`; no reconstruye descargas anteriores, no cuenta accesos por enlaces directos y no confirma transferencias completadas ni usuarios únicos. Requiere sesión iniciada, igual que el acceso a las descargas de la web.
+
+`scripts/test-download-counts.mjs` verifica incrementos simultáneos, permisos, descarga desde el navegador y visualización administrativa, usando datos temporales que elimina al terminar. Requiere `INSFORGE_API_KEY` y la web local activa.
 
 Las migraciones de `backend/` documentan las tablas y políticas instaladas. `001_schema.sql` crea perfiles, administradores, versiones, archivos y bugs. `002_storage.sql` restringe cargas de versiones a administradores y capturas a su propietario/equipo. `003_owner.sql` documenta la identificación de la cuenta propietaria verificada; la activación manual anterior permite completar el alta si el servidor no tiene correo configurado.
 

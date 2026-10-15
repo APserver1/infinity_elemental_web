@@ -58,6 +58,7 @@ export type Release = {
   status: string;
   created_at: string;
   published_at: string | null;
+  download_count: number;
 };
 export type Asset = {
   id: string;

@@ -1,4 +1,12 @@
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, {
+  createContext,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+  lazy,
+  Suspense,
+} from "react";
 import { createRoot } from "react-dom/client";
 import {
   BrowserRouter,
@@ -51,6 +59,15 @@ import "./hero.css";
 import "./motion.css";
 import { useScrollMotion } from "./motion";
 import { BrandCube } from "./BrandCube";
+const Publications = lazy(() =>
+  import("./Publications").then((m) => ({ default: m.Publications })),
+);
+const PublicationPage = lazy(() =>
+  import("./Publications").then((m) => ({ default: m.PublicationPage })),
+);
+const PublicationEditor = lazy(() =>
+  import("./Publications").then((m) => ({ default: m.PublicationEditor })),
+);
 type User = { id: string; email?: string };
 type AuthState = {
   user: User | null;
@@ -163,6 +180,7 @@ function Layout() {
           </NavLink>
           <NavLink to="/el-juego">El juego</NavLink>
           <NavLink to="/versiones">Desarrollo</NavLink>
+          <NavLink to="/publicaciones">Publicaciones</NavLink>
           <NavLink to="/comunidad">Comunidad</NavLink>
         </nav>
         <div className="nav-right">
@@ -193,6 +211,7 @@ function Layout() {
               ["/el-juego", "El juego"],
               ["/descargas", "Descargas"],
               ["/versiones", "Diario de desarrollo"],
+              ["/publicaciones", "Publicaciones"],
               ["/galeria", "Galería"],
               ["/comunidad", "Comunidad"],
               ["/soporte", "Soporte y bugs"],
@@ -216,69 +235,109 @@ function Layout() {
         </div>
       )}
       <main ref={motionRoot}>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/el-juego" element={<Game />} />
-          <Route path="/galeria" element={<Gallery />} />
-          <Route path="/comunidad" element={<Community />} />
-          <Route
-            path="/descargas"
-            element={
-              <ReleaseAccess purpose="download">
-                <Releases downloads />
-              </ReleaseAccess>
-            }
-          />
-          <Route
-            path="/versiones"
-            element={
-              <ReleaseAccess purpose="versions">
-                <Releases />
-              </ReleaseAccess>
-            }
-          />
-          <Route
-            path="/versiones/:id"
-            element={
-              <ReleaseAccess purpose="detail">
-                <ReleaseDetail />
-              </ReleaseAccess>
-            }
-          />
-          <Route path="/login" element={<AuthPage />} />
-          <Route path="/registro" element={<AuthPage register />} />
-          <Route path="/recuperar" element={<Recovery />} />
-          <Route path="/verificar" element={<Verification />} />
-          <Route
-            path="/perfil"
-            element={
-              <Protected>
-                <ProfilePage />
-              </Protected>
-            }
-          />
-          <Route path="/soporte" element={<Support />} />
-          <Route
-            path="/admin"
-            element={
-              <Protected admin>
-                <Admin />
-              </Protected>
-            }
-          />
-          <Route path="/privacidad" element={<Privacy />} />
-          <Route
-            path="*"
-            element={
-              <section className="page narrow">
-                <h1>Este camino aún no existe.</h1>
-                <Link className="button" to="/">
-                  Volver al inicio
-                </Link>
-              </section>
-            }
-          />
-        </Routes>
+        <Suspense fallback={<Loading />}>
+          <Routes>
+            <Route
+              path="/publicaciones"
+              element={<Publications admin={auth.admin} />}
+            />
+            <Route
+              path="/publicaciones/nueva"
+              element={
+                <Protected admin>
+                  <PublicationEditor
+                    userId={auth.user?.id || ""}
+                    authorName={
+                      auth.profile?.nickname ||
+                      auth.profile?.display_name ||
+                      "Equipo Infinity Elemental"
+                    }
+                  />
+                </Protected>
+              }
+            />
+            <Route
+              path="/publicaciones/:id/editar"
+              element={
+                <Protected admin>
+                  <PublicationEditor
+                    userId={auth.user?.id || ""}
+                    authorName={
+                      auth.profile?.nickname ||
+                      auth.profile?.display_name ||
+                      "Equipo Infinity Elemental"
+                    }
+                  />
+                </Protected>
+              }
+            />
+            <Route
+              path="/publicaciones/:id"
+              element={<PublicationPage canEdit={auth.admin} />}
+            />
+            <Route path="/" element={<Home />} />
+            <Route path="/el-juego" element={<Game />} />
+            <Route path="/galeria" element={<Gallery />} />
+            <Route path="/comunidad" element={<Community />} />
+            <Route
+              path="/descargas"
+              element={
+                <ReleaseAccess purpose="download">
+                  <Releases downloads />
+                </ReleaseAccess>
+              }
+            />
+            <Route
+              path="/versiones"
+              element={
+                <ReleaseAccess purpose="versions">
+                  <Releases />
+                </ReleaseAccess>
+              }
+            />
+            <Route
+              path="/versiones/:id"
+              element={
+                <ReleaseAccess purpose="detail">
+                  <ReleaseDetail />
+                </ReleaseAccess>
+              }
+            />
+            <Route path="/login" element={<AuthPage />} />
+            <Route path="/registro" element={<AuthPage register />} />
+            <Route path="/recuperar" element={<Recovery />} />
+            <Route path="/verificar" element={<Verification />} />
+            <Route
+              path="/perfil"
+              element={
+                <Protected>
+                  <ProfilePage />
+                </Protected>
+              }
+            />
+            <Route path="/soporte" element={<Support />} />
+            <Route
+              path="/admin"
+              element={
+                <Protected admin>
+                  <Admin />
+                </Protected>
+              }
+            />
+            <Route path="/privacidad" element={<Privacy />} />
+            <Route
+              path="*"
+              element={
+                <section className="page narrow">
+                  <h1>Este camino aún no existe.</h1>
+                  <Link className="button" to="/">
+                    Volver al inicio
+                  </Link>
+                </section>
+              }
+            />
+          </Routes>
+        </Suspense>
       </main>
       <footer data-motion-group>
         <div data-reveal="rise">
@@ -862,6 +921,35 @@ function ReleaseDetail() {
   const [assets, setAssets] = useState<Asset[]>([]);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
+  const [downloading, setDownloading] = useState<string | null>(null);
+  const downloadPending = useRef(false);
+  async function startDownload(
+    event: React.MouseEvent<HTMLAnchorElement>,
+    asset: Asset,
+  ) {
+    event.preventDefault();
+    if (downloadPending.current) return;
+    downloadPending.current = true;
+    setDownloading(asset.id);
+    setError("");
+    const tab = window.open("about:blank", "_blank");
+    if (tab) tab.opener = null;
+    try {
+      const url = check(
+        await backend.database.rpc("ie_register_download", {
+          asset_id: asset.id,
+        }),
+      ) as string;
+      if (tab) tab.location.replace(url);
+      else window.location.assign(url);
+    } catch (e) {
+      tab?.close();
+      setError(message(e));
+    } finally {
+      downloadPending.current = false;
+      setDownloading(null);
+    }
+  }
   useEffect(() => {
     (async () => {
       try {
@@ -929,6 +1017,9 @@ function ReleaseDetail() {
                   key={a.id}
                   target="_blank"
                   rel="noreferrer"
+                  onClick={(event) => void startDownload(event, a)}
+                  aria-disabled={downloading !== null}
+                  aria-busy={downloading === a.id}
                 >
                   <span>
                     <strong>{a.platform}</strong>
@@ -936,12 +1027,17 @@ function ReleaseDetail() {
                       {a.name} · {(a.size / 1024 / 1024).toFixed(1)} MB
                     </small>
                   </span>
-                  <Download size={22} />
+                  {downloading === a.id ? (
+                    <LoaderCircle className="spin" size={22} />
+                  ) : (
+                    <Download size={22} />
+                  )}
                 </a>
               ))
             ) : (
               <p>Esta publicación todavía no tiene archivos de descarga.</p>
             )}
+            <Notice error={error} />
           </div>
           <Link className="text-link" to="/soporte">
             Reportar un problema con esta versión <Bug size={17} />
@@ -2077,6 +2173,10 @@ function Admin() {
                     </span>
                     <h3>{r.title}</h3>
                     <p>{r.summary}</p>
+                    <span className="text-link">
+                      <Download size={16} />{" "}
+                      {(r.download_count ?? 0).toLocaleString("es")} descargas
+                    </span>
                   </div>
                   <ChevronRight />
                 </button>
