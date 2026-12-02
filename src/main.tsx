@@ -43,8 +43,10 @@ import {
   Mail,
   Bug,
   ChevronDown,
+  Package,
 } from "lucide-react";
 import ReactMarkdown from "react-markdown";
+import { FaAndroid, FaApple, FaLinux, FaWindows } from "react-icons/fa6";
 import {
   backend,
   uploadBuild,
@@ -1012,7 +1014,7 @@ function ReleaseDetail() {
             {assets.length ? (
               assets.map((a) => (
                 <a
-                  className="download-row"
+                  className="download-row release-file"
                   href={a.url}
                   key={a.id}
                   target="_blank"
@@ -1021,7 +1023,8 @@ function ReleaseDetail() {
                   aria-disabled={downloading !== null}
                   aria-busy={downloading === a.id}
                 >
-                  <span>
+                  <PlatformLogo platform={a.platform} />
+                  <span className="release-file-info">
                     <strong>{a.platform}</strong>
                     <small>
                       {a.name} · {(a.size / 1024 / 1024).toFixed(1)} MB
@@ -1812,6 +1815,40 @@ function Privacy() {
     </section>
   );
 }
+const BUILD_PLATFORMS = [
+  "Windows",
+  "Linux",
+  "macOS",
+  "Android",
+  "iOS",
+  "Multiplataforma",
+];
+let nextBuildGroup = 0;
+const newBuildGroup = (platform = "Windows") => ({
+  id: nextBuildGroup++,
+  platform,
+});
+
+function PlatformLogo({ platform }: { platform: string }) {
+  const name = platform.toLowerCase();
+  const Logo = name.includes("windows")
+    ? FaWindows
+    : name.includes("linux")
+      ? FaLinux
+      : name.includes("android")
+        ? FaAndroid
+        : name.includes("mac") || name.includes("ios")
+          ? FaApple
+          : name.includes("multi")
+            ? Globe
+            : Package;
+  return (
+    <span className="platform-logo" aria-hidden="true">
+      <Logo size={22} />
+    </span>
+  );
+}
+
 function Admin() {
   const { items, loading, error: loadError, load } = useReleases(true);
   const [editing, setEditing] = useState<Release | null>(null);
@@ -1822,6 +1859,7 @@ function Admin() {
   const [content, setContent] = useState("");
   const [preview, setPreview] = useState(false);
   const [assets, setAssets] = useState<Asset[]>([]);
+  const [buildGroups, setBuildGroups] = useState(() => [newBuildGroup()]);
   const [reports, setReports] = useState<any[]>([]);
   const [tab, setTab] = useState("releases");
   const auth = useAuth();
@@ -1831,6 +1869,7 @@ function Admin() {
     setEditing(r);
     setCreating(true);
     setContent(r?.content || "");
+    setBuildGroups([newBuildGroup()]);
     setAssets(
       r
         ? (check(
@@ -1897,16 +1936,20 @@ function Admin() {
           .single(),
       ) as Release;
       setEditing(saved);
-      const files = f.getAll("builds") as File[];
-      for (const file of files.filter((x) => x.size)) {
-        if (file.size > 500 * 1024 * 1024)
-          throw Error("Cada archivo debe ser menor de 500 MB.");
+      const builds = buildGroups.flatMap((g) =>
+        (f.getAll(`builds-${g.id}`) as File[])
+          .filter((file) => file.size)
+          .map((file) => ({ file, platform: g.platform })),
+      );
+      if (builds.some(({ file }) => file.size > 500 * 1024 * 1024))
+        throw Error("Cada archivo debe ser menor de 500 MB.");
+      for (const { file, platform } of builds) {
         const url = await upload("ie-builds", file);
         check(
           await backend.database.from("ie_release_assets").insert({
             release_id: saved.id,
             name: file.name,
-            platform: String(f.get("platform")),
+            platform,
             url,
             size: file.size,
           }),
@@ -1941,6 +1984,7 @@ function Admin() {
         'input[type="file"]',
       ))
         input.value = "";
+      setBuildGroups([newBuildGroup()]);
       setSuccess(
         status === "published" ? "Versión publicada." : "Borrador guardado.",
       );
@@ -2091,25 +2135,72 @@ function Admin() {
                   }
                 />
               )}
-              <div className="form-row">
-                <label>
+              <fieldset className="build-groups">
+                <legend>
                   Archivos de la versión (hasta 500 MB por archivo)
-                  <input name="builds" type="file" multiple />
-                  <small>
-                    Para archivos de más de 90 MB, mantén Tailscale conectado en
-                    este equipo.
-                  </small>
-                </label>
-                <label>
-                  Plataforma de los archivos nuevos
-                  <select name="platform">
-                    <option>Windows</option>
-                    <option>Linux</option>
-                    <option>macOS</option>
-                    <option>Multiplataforma</option>
-                  </select>
-                </label>
-              </div>
+                </legend>
+                {buildGroups.map((g, i) => (
+                  <div className="form-row build-group" key={g.id}>
+                    <label>
+                      Archivos
+                      <input name={`builds-${g.id}`} type="file" multiple />
+                    </label>
+                    <label>
+                      Plataforma
+                      <select
+                        value={g.platform}
+                        onChange={(e) =>
+                          setBuildGroups((v) =>
+                            v.map((x) =>
+                              x.id === g.id
+                                ? { ...x, platform: e.target.value }
+                                : x,
+                            ),
+                          )
+                        }
+                      >
+                        {BUILD_PLATFORMS.map((p) => (
+                          <option key={p}>{p}</option>
+                        ))}
+                      </select>
+                    </label>
+                    {buildGroups.length > 1 && (
+                      <button
+                        type="button"
+                        className="icon-button"
+                        aria-label={`Quitar grupo de archivos ${i + 1}`}
+                        disabled={busy}
+                        onClick={() =>
+                          setBuildGroups((v) => v.filter((x) => x.id !== g.id))
+                        }
+                      >
+                        <Trash2 size={17} />
+                      </button>
+                    )}
+                  </div>
+                ))}
+                <button
+                  type="button"
+                  className="button glass small build-group-add"
+                  disabled={busy}
+                  onClick={() => {
+                    const used = new Set(buildGroups.map((g) => g.platform));
+                    setBuildGroups((v) => [
+                      ...v,
+                      newBuildGroup(
+                        BUILD_PLATFORMS.find((p) => !used.has(p)) ||
+                          "Multiplataforma",
+                      ),
+                    ]);
+                  }}
+                >
+                  <Plus size={18} /> Añadir archivos de otra plataforma
+                </button>
+                <small>
+                  Para archivos de más de 90 MB, mantén Tailscale conectado en
+                  este equipo.
+                </small>
+              </fieldset>
               {assets.map((a) => (
                 <div className="download-row" key={a.id}>
                   <span>

@@ -962,6 +962,69 @@ footer p {
 .download-row svg {
   color: var(--accent);
 }
+.release-file {
+  position: relative;
+  justify-content: flex-start;
+  padding: 16px 14px;
+  margin: 0 -14px;
+  border-radius: 10px;
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+.release-file-info {
+  flex: 1;
+}
+.release-file strong {
+  transition: color 0.25s ease;
+}
+.platform-logo {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border-radius: 11px;
+  background: #a8c77712;
+  border: 1px solid #a8c77726;
+  transition:
+    transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+    background 0.25s ease,
+    border-color 0.25s ease;
+}
+.release-file > svg {
+  transition: transform 0.3s ease;
+}
+.release-file:hover,
+.release-file:focus-visible {
+  background: #a8c7770c;
+  box-shadow: inset 0 0 0 1px #a8c77724;
+  transform: translateX(4px);
+}
+.release-file:hover strong,
+.release-file:focus-visible strong {
+  color: var(--accent);
+}
+.release-file:hover .platform-logo,
+.release-file:focus-visible .platform-logo {
+  transform: scale(1.12) rotate(-6deg);
+  background: #a8c77724;
+  border-color: #a8c77760;
+}
+.release-file:hover > svg:not(.spin),
+.release-file:focus-visible > svg:not(.spin) {
+  animation: download-bob 0.9s ease-in-out infinite;
+}
+@keyframes download-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
 .article-page > .panel {
   margin-bottom: 30px;
 }
@@ -1022,6 +1085,34 @@ input[type="file"]::file-selector-button {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 20px;
+}
+.build-groups {
+  border: 1px solid #ffffff14;
+  border-radius: 9px;
+  padding: 18px 18px 14px;
+  margin: 0 0 22px;
+}
+.build-groups legend {
+  padding: 0 8px;
+  font-size: 12px;
+  color: #d5ddc8;
+}
+.build-group {
+  grid-template-columns: 1fr 1fr auto;
+  align-items: end;
+}
+.build-group .icon-button {
+  justify-self: end;
+  margin: 0 0 22px;
+}
+.build-group-add {
+  margin-bottom: 12px;
+}
+.build-groups > small {
+  display: block;
+  color: #939e82;
+  font-size: 10px;
+  line-height: 1.6;
 }
 .checkbox {
   flex-direction: row;
