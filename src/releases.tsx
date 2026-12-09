@@ -1,6 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowUpRight, Cpu, Download, LoaderCircle } from "lucide-react";
+import {
+  ArrowUpRight,
+  Cpu,
+  Download,
+  Globe,
+  LoaderCircle,
+  Package,
+} from "lucide-react";
+import { FaAndroid, FaApple, FaLinux, FaWindows } from "react-icons/fa6";
 import {
   backend,
   check,
@@ -79,6 +87,36 @@ export function useDownload() {
   return { start, downloading, error };
 }
 
+/** Logo de la plataforma de un archivo (Windows, Linux, Apple, Android…). */
+export function PlatformLogo({
+  platform,
+  size = 22,
+  bare = false,
+}: {
+  platform: string;
+  size?: number;
+  bare?: boolean;
+}) {
+  const name = platform.toLowerCase();
+  const Logo = name.includes("windows")
+    ? FaWindows
+    : name.includes("linux")
+      ? FaLinux
+      : name.includes("android")
+        ? FaAndroid
+        : name.includes("mac") || name.includes("ios")
+          ? FaApple
+          : name.includes("multi")
+            ? Globe
+            : Package;
+  if (bare) return <Logo size={size} aria-hidden="true" />;
+  return (
+    <span className="platform-logo" aria-hidden="true">
+      <Logo size={size} />
+    </span>
+  );
+}
+
 export function formatSize(bytes: number) {
   return (bytes / 1024 / 1024).toFixed(1) + " MB";
 }
@@ -104,7 +142,7 @@ export function DownloadButton({
       {download.downloading === asset.id ? (
         <LoaderCircle className="spin" size={18} />
       ) : (
-        <Download size={18} />
+        <PlatformLogo platform={asset.platform} size={18} bare />
       )}{" "}
       {asset.platform}
       <small>{formatSize(asset.size)}</small>

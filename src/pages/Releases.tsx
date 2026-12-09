@@ -9,6 +9,7 @@ import {
   useDownload,
   loadAssets,
   formatSize,
+  PlatformLogo,
   Requirements,
   LatestRelease,
 } from "../releases";
@@ -168,13 +169,14 @@ export function ReleaseDetail() {
               assets.map((a) => (
                 <button
                   type="button"
-                  className="download-row as-button"
+                  className="download-row as-button release-file"
                   key={a.id}
                   onClick={() => void download.start(a)}
                   disabled={download.downloading !== null}
                   aria-busy={download.downloading === a.id}
                 >
-                  <span>
+                  <PlatformLogo platform={a.platform} />
+                  <span className="release-file-info">
                     <strong>{a.platform}</strong>
                     <small>
                       {a.name} · {formatSize(a.size)}
