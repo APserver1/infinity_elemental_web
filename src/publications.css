@@ -36,7 +36,7 @@
 .post-category-tabs button,
 .post-admin-filters button {
   border: 1px solid transparent;
-  color: #9b93aa;
+  color: #a1a895;
   background: transparent;
   padding: 9px 12px;
   border-radius: 6px;
@@ -44,9 +44,9 @@
 }
 .post-category-tabs button.active,
 .post-admin-filters button.active {
-  background: #ad8aef14;
-  color: #d5bdf6;
-  border-color: #b89be832;
+  background: #c7e59414;
+  color: #dff0c3;
+  border-color: #cae0a332;
 }
 .post-search {
   margin: 0;
@@ -56,7 +56,7 @@
   gap: 8px;
   border: 1px solid var(--border);
   border-radius: 7px;
-  background: #17151d;
+  background: #1a1b17;
   padding: 0 12px;
   min-width: 220px;
 }
@@ -80,7 +80,7 @@
 .post-card {
   border: 1px solid #ffffff12;
   border-radius: 12px;
-  background: #18161e;
+  background: #1b1c18;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -90,7 +90,7 @@
 }
 .post-card:hover {
   transform: translateY(-4px);
-  border-color: #b68de955;
+  border-color: #c4e09655;
 }
 .post-card-link {
   flex: 1;
@@ -103,8 +103,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: radial-gradient(ellipse, #49355d, #17131f);
-  color: #a68bc6;
+  background: radial-gradient(ellipse, #4d5939, #1a1c16);
+  color: #aec091;
 }
 .post-card-cover img {
   width: 100%;
@@ -119,16 +119,16 @@
   position: absolute;
   left: 18px;
   bottom: 17px;
-  background: #16111fdb;
+  background: #191c14db;
   backdrop-filter: blur(10px);
-  border-color: #d5b7f945;
+  border-color: #def2be45;
 }
 .post-card-body {
   padding: 25px;
 }
 .post-date {
-  font-size: 10px;
-  color: #89808f;
+  font-size: 11px;
+  color: #aeb2a9;
   letter-spacing: 0.5px;
 }
 .post-card-body h2 {
@@ -148,15 +148,15 @@
 .post-card-footer {
   padding: 16px 25px;
   border-top: 1px solid var(--border);
-  font-size: 10px;
-  color: #9e92ac;
+  font-size: 11px;
+  color: #a1a995;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
 }
 .post-card-footer a {
-  font-size: 10px;
+  font-size: 11px;
 }
 .post-pagination {
   display: flex;
@@ -187,7 +187,7 @@
   aspect-ratio: 2.8;
   border-radius: 14px;
   overflow: hidden;
-  background: #1e1827;
+  background: #21241b;
 }
 .post-banner > img {
   width: 100%;
@@ -204,8 +204,8 @@
   gap: 15px;
   text-align: center;
   background:
-    radial-gradient(ellipse at 50% 120%, #74518c3d, transparent 70%), #1a1720;
-  color: #b39ac9;
+    radial-gradient(ellipse at 50% 120%, #7386573d, transparent 70%), #1c1e19;
+  color: #b6c49f;
   padding: 30px;
 }
 .post-banner-placeholder h2 {
@@ -230,19 +230,19 @@
   margin-bottom: 20px;
 }
 .post-article-meta > span:last-child {
-  color: #9b8fa9;
+  color: #9ea692;
   font-size: 11px;
   text-align: right;
 }
 .post-article-meta strong {
-  color: #d5c5e7;
+  color: #d9e4c8;
   font-weight: 500;
 }
 .post-article-meta small {
   display: block;
-  font-size: 10px;
+  font-size: 11px;
   margin-top: 7px;
-  color: #756c80;
+  color: #aeb3a7;
 }
 .post-article-heading h1 {
   font-size: clamp(38px, 4.7vw, 70px);
@@ -254,14 +254,14 @@
 .post-article-heading h2 {
   font-size: clamp(21px, 2.4vw, 33px);
   line-height: 1.35;
-  color: #bb9ae1;
+  color: #c4daa1;
   margin-top: 17px;
   letter-spacing: -0.7px;
 }
 .post-description {
   font-size: 18px;
   line-height: 1.9;
-  color: #c1b8ca;
+  color: #c3c8ba;
   max-width: 1150px;
   margin: 25px 0 0;
   white-space: pre-wrap;
@@ -314,27 +314,27 @@
   max-height: 650px;
 }
 .post-section-figure figcaption {
-  color: #8c8198;
+  color: #8f9683;
   font-size: 11px;
   line-height: 1.6;
   margin-top: 12px;
   text-align: center;
 }
 .post-surface-panel {
-  background: #1b1821;
+  background: #1d1f1a;
   border: 1px solid #ffffff0c;
   padding: 35px;
   border-radius: 12px;
 }
 .post-surface-accent {
-  background: linear-gradient(130deg, #3d29514a, #20192966);
-  border: 1px solid #b38cde27;
+  background: linear-gradient(130deg, #414d2d4a, #22251d66);
+  border: 1px solid #bdd69427;
   padding: 35px;
   border-radius: 12px;
 }
 .post-rich-content {
   font-size: 17px;
-  color: #c8bed3;
+  color: #cad1c0;
   line-height: 1.85;
   overflow-wrap: anywhere;
   min-width: 0;
@@ -359,7 +359,7 @@
 .post-rich-content h4 {
   line-height: 1.3;
   letter-spacing: -0.7px;
-  color: #eee5fa;
+  color: #f2f8e7;
   margin: 1.15em 0 0.55em;
 }
 .post-rich-content h1 {
@@ -375,7 +375,7 @@
   font-size: 1.15em;
 }
 .post-rich-content a {
-  color: #c2a1ef;
+  color: #d0e7a9;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -385,19 +385,19 @@
 .post-rich-content blockquote {
   margin: 22px 0;
   padding: 15px 22px;
-  border-left: 3px solid #b38deb;
-  background: #ad86e70b;
-  color: #c3acce;
+  border-left: 3px solid #c6e296;
+  background: #c0dd900b;
+  color: #bfcbaf;
 }
 .post-rich-content code {
   font-family: "Courier New", monospace;
   font-size: 0.9em;
   border-radius: 4px;
-  background: #ac88f112;
+  background: #c8e69312;
   padding: 2px 5px;
 }
 .post-rich-content pre {
-  background: #0e0c12;
+  background: #0f110d;
   border: 1px solid var(--border);
   padding: 20px;
   border-radius: 7px;
@@ -422,7 +422,7 @@
 }
 .post-rich-content hr {
   border: 0;
-  border-top: 1px solid #b399d039;
+  border-top: 1px solid #baca9e39;
   margin: 30px 0;
 }
 .post-rich-content img {
@@ -441,14 +441,14 @@
 }
 .post-rich-content td,
 .post-rich-content th {
-  border: 1px solid #bca2d52e;
+  border: 1px solid #c0d0a72e;
   padding: 10px;
   position: relative;
   vertical-align: top;
   min-width: 1em;
 }
 .post-rich-content th {
-  background: #b091d417;
+  background: #b9cd9817;
   font-weight: 600;
 }
 .post-rich-content .tableWrapper {
@@ -459,7 +459,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: #ac88f12a;
+  background: #c8e6932a;
 }
 .post-rich-content .column-resize-handle {
   position: absolute;
@@ -467,7 +467,7 @@
   top: 0;
   bottom: -2px;
   width: 4px;
-  background: #b58cf1;
+  background: #c9e796;
   pointer-events: none;
 }
 .post-rich-content.resize-cursor {
@@ -478,12 +478,12 @@
   padding: 1px 2px;
 }
 .post-rich-content ::selection {
-  background: #9c71cb55;
+  background: #a6c27a55;
 }
 .post-editor {
   padding-bottom: 70px;
   min-height: 80vh;
-  background: radial-gradient(ellipse at 10% 0%, #5a367a0b, transparent 50%);
+  background: radial-gradient(ellipse at 10% 0%, #5e733d0b, transparent 50%);
 }
 .post-editor-bar {
   position: sticky;
@@ -493,9 +493,9 @@
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  background: #14121bf5;
+  background: #171914f5;
   backdrop-filter: blur(20px);
-  border-bottom: 1px solid #b591d521;
+  border-bottom: 1px solid #b9ce9821;
   padding: 20px 3%;
 }
 .post-editor-title {
@@ -504,7 +504,7 @@
   gap: 14px;
 }
 .post-editor-title .eyebrow {
-  font-size: 8px;
+  font-size: 11px;
   letter-spacing: 1.6px;
 }
 .post-editor-title h1 {
@@ -513,15 +513,15 @@
   margin: 3px 0 0;
 }
 .post-save-state {
-  font-size: 10px;
-  color: #a19caa;
+  font-size: 11px;
+  color: #a4a99d;
   display: flex;
   align-items: center;
   gap: 6px;
   margin-left: 15px;
 }
 .post-save-state.unsaved {
-  color: #c5a6e8;
+  color: #cde1ad;
 }
 .post-editor-actions {
   display: flex;
@@ -551,7 +551,7 @@
   overflow: auto;
 }
 .post-outline > .eyebrow {
-  font-size: 9px;
+  font-size: 11px;
   margin: 0 0 20px 10px;
 }
 .post-outline > button {
@@ -565,19 +565,19 @@
   border-radius: 7px;
   padding: 12px 9px;
   font-size: 11px;
-  color: #a59aad;
+  color: #a5ab9c;
   line-height: 1.5;
 }
 .post-outline > button:hover {
-  background: #b38aec0d;
-  border-color: #b999d221;
-  color: #e0ccec;
+  background: #c5e2940d;
+  border-color: #bacc9f21;
+  color: #dee9cf;
 }
 .post-outline-number {
-  background: #ba8dec11;
-  border: 1px solid #ba8dec23;
-  color: #c6a4eb;
-  font-size: 9px;
+  background: #c5e39611;
+  border: 1px solid #c5e39623;
+  color: #cee4ab;
+  font-size: 11px;
   padding: 4px 6px;
   border-radius: 5px;
   letter-spacing: 0.5px;
@@ -585,13 +585,13 @@
 }
 .post-outline .post-outline-add {
   margin-top: 18px;
-  color: #c9a7ef;
+  color: #d2e8ae;
 }
 .post-outline > p {
-  font-size: 10px;
+  font-size: 11px;
   line-height: 1.8;
   padding: 12px 10px;
-  color: #777080;
+  color: #afb2a9;
   border-top: 1px solid var(--border);
   margin-top: 20px;
 }
@@ -608,8 +608,8 @@
 .post-outline-bottom > button {
   border: 0;
   background: none;
-  font-size: 10px;
-  color: #a291b1;
+  font-size: 11px;
+  color: #a4ae94;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -624,8 +624,8 @@
 }
 .post-header-editor,
 .post-section-editor {
-  border: 1px solid #bca1dc1d;
-  background: #18151ef2;
+  border: 1px solid #c4d6a71d;
+  background: #1a1c17f2;
   border-radius: 12px;
   padding: 27px;
   margin-bottom: 27px;
@@ -640,10 +640,10 @@
   margin-bottom: 22px;
 }
 .post-block-heading > .eyebrow {
-  font-size: 9px;
+  font-size: 11px;
 }
 .post-block-heading .tag {
-  font-size: 9px;
+  font-size: 11px;
   text-transform: none;
   letter-spacing: 0.1px;
 }
@@ -669,8 +669,8 @@
   border-radius: 9px;
   overflow: hidden;
   margin-bottom: 22px;
-  background: #211a2a;
-  border: 1px dashed #bd97e443;
+  background: #23261e;
+  border: 1px dashed #c4dc9f43;
 }
 .post-banner-editor > img {
   width: 100%;
@@ -692,7 +692,7 @@
   cursor: pointer;
   font-size: 11px;
   white-space: nowrap;
-  background: #17121ec9 !important;
+  background: #191b15c9 !important;
 }
 .post-banner-upload:hover {
   transform: translate(-50%, -2px);
@@ -713,8 +713,8 @@
 }
 .post-optional {
   display: inline;
-  font-size: 9px;
-  color: #786d87;
+  font-size: 11px;
+  color: #afb4a7;
   margin-top: -4px;
 }
 .post-header-bottom {
@@ -733,18 +733,18 @@
   align-items: center;
   gap: 8px;
   margin: 0 0 12px;
-  color: #8d819a;
+  color: #909884;
 }
 .post-range-label {
-  font-size: 10px !important;
-  color: #a697b5;
+  font-size: 11px !important;
+  color: #a9b29a;
   display: flex;
   gap: 10px;
 }
 .post-range-label input {
   padding: 0;
   height: 20px;
-  accent-color: #b08ae4;
+  accent-color: #c0db93;
   box-shadow: none;
   border: 0;
 }
@@ -759,7 +759,7 @@
 .post-section-options label {
   flex: 1;
   min-width: 170px;
-  font-size: 10px;
+  font-size: 11px;
   margin: 0;
 }
 .post-section-options select {
@@ -791,19 +791,19 @@
 }
 .post-image-controls {
   min-width: 0;
-  border: 1px solid #b28dd922;
+  border: 1px solid #bad19522;
   padding: 14px;
   border-radius: 9px;
-  background: #120f1794;
+  background: #14151194;
 }
 .post-section-image-preview {
   height: 240px;
   position: relative;
   margin-bottom: 16px;
-  border: 1px dashed #b28dd93b;
+  border: 1px dashed #bad1953b;
   border-radius: 7px;
   overflow: hidden;
-  background: #221b2a;
+  background: #23271e;
 }
 .post-section-image-preview > img {
   width: 100%;
@@ -817,7 +817,7 @@
   flex-direction: column;
   gap: 16px;
   padding: 20px;
-  color: #aa8ec5;
+  color: #aec094;
   font-size: 11px;
   text-align: center;
   padding-bottom: 70px;
@@ -833,13 +833,13 @@
   margin: 0;
   cursor: pointer;
   white-space: nowrap;
-  background: #17111ed9 !important;
+  background: #181b14d9 !important;
 }
 .post-section-image-preview > label:hover {
   transform: translate(-50%, -2px);
 }
 .post-image-controls > label {
-  font-size: 10px;
+  font-size: 11px;
   margin-bottom: 16px;
 }
 .post-image-controls > label input,
@@ -847,7 +847,7 @@
   font-size: 11px;
 }
 .post-image-controls > .text-link {
-  font-size: 10px;
+  font-size: 11px;
 }
 .post-add-section {
   scroll-margin-top: 130px;
@@ -860,10 +860,10 @@
   gap: 20px;
   text-align: left;
   padding: 25px;
-  border: 1px dashed #b58dda45;
-  background: #b48de909;
+  border: 1px dashed #bad29545;
+  background: #c4e09609;
   border-radius: 10px;
-  color: #ccb3e7;
+  color: #d2e2b8;
 }
 .post-add-trigger > span {
   flex: 1;
@@ -875,12 +875,12 @@
   font-family: "DM Sans", sans-serif;
   font-size: 11px;
   line-height: 1.7;
-  color: #8b7c9a;
+  color: #8e977f;
   margin-top: 6px;
 }
 .post-add-trigger:hover {
-  background: #b48de913;
-  border-color: #b58dda77;
+  background: #c4e09613;
+  border-color: #bad29577;
 }
 .post-layout-picker {
   display: grid;
@@ -889,10 +889,10 @@
   margin-top: 16px;
 }
 .post-layout-picker > button {
-  border: 1px solid #b48ddd2b;
+  border: 1px solid #bcd5952b;
   border-radius: 8px;
-  background: #1c1624;
-  color: #cbb3e2;
+  background: #1e2119;
+  color: #cfddb8;
   padding: 20px 10px;
   display: flex;
   flex-direction: column;
@@ -900,22 +900,22 @@
   gap: 13px;
 }
 .post-layout-picker > button:hover {
-  background: #30213e;
-  border-color: #b48ddd88;
+  background: #313728;
+  border-color: #bcd59588;
   transform: translateY(-2px);
 }
 .post-layout-picker > button > span {
   font-size: 29px;
   letter-spacing: 8px;
-  color: #b68fe2;
+  color: #c0da97;
 }
 .post-layout-picker strong {
   font-size: 11px;
   font-weight: 500;
 }
 .post-layout-picker small {
-  font-size: 9px;
-  color: #85728f;
+  font-size: 11px;
+  color: #afb5a6;
 }
 .post-editor-end {
   display: flex;
@@ -925,8 +925,8 @@
   margin-top: 28px;
 }
 .post-editor-end > span {
-  font-size: 10px;
-  color: #81738d;
+  font-size: 11px;
+  color: #afb4a7;
 }
 .post-editor-preview {
   padding: 25px 4% 60px;
@@ -939,9 +939,9 @@
   justify-content: center;
   gap: 10px;
   font-size: 11px;
-  color: #ac96c3;
-  border: 1px dashed #b28fd338;
-  background: #b28fd308;
+  color: #b1be9b;
+  border: 1px dashed #b7cc9638;
+  background: #b7cc9608;
   border-radius: 7px;
   padding: 14px;
   margin-bottom: 25px;
@@ -968,7 +968,7 @@
 .post-modal-overlay {
   position: fixed;
   inset: 0;
-  background: #050308c9;
+  background: #060704c9;
   backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
@@ -979,8 +979,8 @@
 .post-modal {
   position: relative;
   max-width: 500px;
-  background: #211a2a;
-  border: 1px solid #b794d845;
+  background: #23261e;
+  border: 1px solid #bcd19b45;
   border-radius: 14px;
   padding: 35px;
   box-shadow: 0 30px 150px #0007;
@@ -1006,15 +1006,15 @@
   right: 12px;
 }
 .rich-editor {
-  border: 1px solid #b697d330;
+  border: 1px solid #bacd9d30;
   border-radius: 9px;
-  background: #100d16;
+  background: #12140f;
   min-width: 0;
   overflow: hidden;
 }
 .rich-editor:focus-within {
-  border-color: #b697d377;
-  box-shadow: 0 0 0 3px #b697d308;
+  border-color: #bacd9d77;
+  box-shadow: 0 0 0 3px #bacd9d08;
 }
 .rte-toolbar {
   display: flex;
@@ -1022,14 +1022,14 @@
   flex-wrap: wrap;
   gap: 6px;
   padding: 9px;
-  background: #231c2c;
-  border-bottom: 1px solid #b497d128;
+  background: #252820;
+  border-bottom: 1px solid #b9cb9d28;
 }
 .rte-group {
   display: flex;
   align-items: center;
   gap: 2px;
-  border-right: 1px solid #b697d329;
+  border-right: 1px solid #bacd9d29;
   padding-right: 6px;
   flex-wrap: wrap;
   min-width: 0;
@@ -1038,12 +1038,12 @@
   border-right: 0;
 }
 .rte-toolbar select {
-  background: #18121f;
+  background: #191c15;
   padding: 7px 5px;
-  color: #c8b6da;
-  border: 1px solid #b697d31b;
+  color: #cbd6ba;
+  border: 1px solid #bacd9d1b;
   border-radius: 4px;
-  font-size: 10px;
+  font-size: 11px;
   width: auto;
   max-width: 150px;
   min-width: 58px;
@@ -1057,25 +1057,25 @@
   border: 1px solid transparent;
   border-radius: 5px;
   background: none;
-  color: #b8a5ca;
+  color: #bbc6a9;
   flex-shrink: 0;
   padding: 3px;
 }
 .rte-tool:hover {
-  color: #eee0fa;
-  background: #b78ed91a;
+  color: #eff7e3;
+  background: #bad2951a;
 }
 .rte-tool.is-active {
-  color: #ebd4ff;
-  background: #9c6bcc3d;
-  border-color: #b990df54;
+  color: #edfbd8;
+  background: #a4c2753d;
+  border-color: #bed79854;
 }
 .rte-tool:disabled {
   opacity: 0.25;
   cursor: default;
 }
 .rte-all {
-  font-size: 9px;
+  font-size: 11px;
 }
 .rte-color {
   display: flex;
@@ -1092,7 +1092,7 @@
   font-size: 16px;
   line-height: 18px;
   font-weight: 600;
-  color: #c9b5d9;
+  color: #cad5b9;
 }
 .rte-color input {
   width: 23px;
@@ -1115,13 +1115,13 @@
   padding: 24px;
   outline: none;
   font-size: 16px;
-  caret-color: #ceb0ee;
+  caret-color: #d5e8b6;
 }
 .rich-editor .tiptap p:empty:before {
   content: "";
 }
 .rich-editor .ProseMirror-selectednode {
-  outline: 2px solid #b793e9;
+  outline: 2px solid #c7e09c;
   outline-offset: 3px;
 }
 .rich-editor .post-rich-content img {
@@ -1132,10 +1132,10 @@
   justify-content: space-between;
   gap: 12px;
   padding: 10px 14px;
-  border-top: 1px solid #b697d31a;
-  font-size: 9px;
+  border-top: 1px solid #bacd9d1a;
+  font-size: 11px;
   line-height: 1.7;
-  color: #84718f;
+  color: #afb5a6;
 }
 .rte-footer > span:last-child {
   flex-shrink: 0;
@@ -1146,27 +1146,27 @@
   flex-wrap: wrap;
   gap: 7px;
   padding: 10px;
-  background: #362345;
-  border-bottom: 1px solid #b697d322;
-  font-size: 10px;
-  color: #bf9cdb;
+  background: #374226;
+  border-bottom: 1px solid #bacd9d22;
+  font-size: 11px;
+  color: #c1d5a2;
 }
 .rte-context-tools > button {
   padding: 6px 8px;
-  border: 1px solid #b697d333;
+  border: 1px solid #bacd9d33;
   border-radius: 4px;
-  font-size: 10px;
-  color: #cbb3dc;
-  background: #1c1426;
+  font-size: 11px;
+  color: #cbd8b7;
+  background: #1e2218;
 }
 .rte-context-tools select {
   width: auto;
-  font-size: 10px;
+  font-size: 11px;
   padding: 6px;
   max-width: 130px;
 }
 .rte-context-tools input {
-  font-size: 10px;
+  font-size: 11px;
   padding: 7px;
   max-width: 210px;
 }
@@ -1175,12 +1175,12 @@
   align-items: end;
   gap: 12px;
   padding: 16px;
-  background: #241b2f;
-  border-bottom: 1px solid #b697d32e;
+  background: #262b20;
+  border-bottom: 1px solid #bacd9d2e;
   flex-wrap: wrap;
 }
 .rte-link-form label {
-  font-size: 10px;
+  font-size: 11px;
   flex: 1;
   margin: 0;
   min-width: 150px;
@@ -1218,14 +1218,14 @@
   }
   .post-editor-actions .button {
     padding: 10px 12px;
-    font-size: 10px;
+    font-size: 11px;
   }
   .post-header-editor,
   .post-section-editor {
     padding: 20px;
   }
   .post-outline > button {
-    font-size: 10px;
+    font-size: 11px;
   }
   .post-edit-section-body.edit-layout-image-left,
   .post-edit-section-body.edit-layout-image-right {
@@ -1253,7 +1253,7 @@
     align-self: center;
   }
   .post-header-bottom p {
-    font-size: 10px;
+    font-size: 11px;
   }
   .post-block-heading .tag {
     max-width: 200px;
@@ -1283,7 +1283,7 @@
     gap: 3px;
   }
   .post-category-tabs button {
-    font-size: 10px;
+    font-size: 11px;
     padding: 8px 9px;
   }
   .post-search {
@@ -1303,7 +1303,7 @@
     padding: 25px 6% 60px;
   }
   .post-reader-nav .text-link {
-    font-size: 10px;
+    font-size: 11px;
   }
   .post-banner {
     aspect-ratio: 1.65;
@@ -1313,14 +1313,14 @@
     gap: 15px;
   }
   .post-article-meta > .eyebrow {
-    font-size: 8px;
+    font-size: 11px;
     letter-spacing: 1.2px;
   }
   .post-article-meta > span:last-child {
-    font-size: 9px;
+    font-size: 11px;
   }
   .post-article-meta small {
-    font-size: 9px;
+    font-size: 11px;
   }
   .post-article-heading {
     padding: 24px 0 30px;
@@ -1422,7 +1422,7 @@
   .post-outline > button {
     width: auto;
     flex-shrink: 0;
-    font-size: 10px;
+    font-size: 11px;
     padding: 9px;
   }
   .post-outline .post-outline-add {
@@ -1442,10 +1442,10 @@
     flex-wrap: wrap;
   }
   .post-block-heading > .eyebrow {
-    font-size: 8px;
+    font-size: 11px;
   }
   .post-block-heading .tag {
-    font-size: 8px;
+    font-size: 11px;
   }
   .post-block-actions {
     margin-left: auto;
@@ -1460,7 +1460,7 @@
     font-size: 22px;
   }
   .post-banner-placeholder p {
-    font-size: 10px;
+    font-size: 11px;
   }
   .post-header-editor .post-title-input input {
     font-size: 23px;
@@ -1510,7 +1510,7 @@
     gap: 1px;
   }
   .rte-toolbar select {
-    font-size: 9px;
+    font-size: 11px;
     max-width: 126px;
     padding: 8px 3px;
   }
@@ -1522,7 +1522,7 @@
     width: 15px;
   }
   .rte-footer {
-    font-size: 8px;
+    font-size: 11px;
     display: block;
   }
   .rte-footer > span:last-child {
@@ -1534,7 +1534,7 @@
     gap: 10px;
   }
   .post-layout-picker strong {
-    font-size: 10px;
+    font-size: 11px;
   }
   .post-add-trigger {
     padding: 20px;
@@ -1544,7 +1544,7 @@
     font-size: 16px;
   }
   .post-add-trigger small {
-    font-size: 10px;
+    font-size: 11px;
   }
   .post-editor-end {
     align-items: start;
@@ -1555,7 +1555,7 @@
     padding: 22px 5%;
   }
   .post-preview-notice {
-    font-size: 10px;
+    font-size: 11px;
     line-height: 1.7;
   }
   .post-preview-notice svg {
@@ -1582,8 +1582,8 @@
   }
 }
 .post-editor-end > div > span {
-  font-size: 10px;
-  color: #81738d;
+  font-size: 11px;
+  color: #afb4a7;
 }
 .post-end-management {
   display: flex;
@@ -1592,5 +1592,5 @@
   margin-top: 15px;
 }
 .post-end-management button {
-  font-size: 10px;
+  font-size: 11px;
 }

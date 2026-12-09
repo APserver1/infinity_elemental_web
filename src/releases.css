@@ -1,0 +1,82 @@
+/* Última versión, botones de descarga y requisitos mínimos. */
+.latest-release {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 26px;
+}
+.latest-release h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.latest-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 18px 0 16px;
+}
+.latest-buttons .button small,
+.download-row small.size {
+  font-weight: 400;
+  opacity: 0.7;
+}
+.latest-release .text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+.requirements {
+  position: relative;
+  z-index: 1;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 18px 20px;
+  background: #ffffff05;
+  margin-bottom: 30px;
+}
+div.requirements > h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  margin: 0 0 12px;
+  color: var(--accent);
+}
+.requirements dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px 24px;
+  margin: 0 0 10px;
+}
+.requirements dt {
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.requirements dd {
+  margin: 4px 0 0;
+}
+.requirements > small {
+  color: var(--muted);
+}
+.download-row.as-button {
+  width: 100%;
+  background: none;
+  border-left: 0;
+  border-right: 0;
+  border-top: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.download-row.as-button:disabled {
+  cursor: progress;
+  opacity: 0.6;
+}

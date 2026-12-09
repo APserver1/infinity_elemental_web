@@ -1,0 +1,343 @@
+/* Paleta elemental tomada del logo: cada elemento aporta un acento sutil. */
+:root {
+  --el-ice: #bfe6f5;
+  --el-earth: #b8935a;
+  --el-nature: #7cc35a;
+  --el-arcane: #b268f0;
+  --el-fire: #ff6a3d;
+  --el-sun: #ffc23a;
+  --el-water: #3d8bff;
+  --el-gradient: linear-gradient(
+    90deg,
+    var(--el-ice),
+    var(--el-earth),
+    var(--el-nature),
+    var(--el-arcane),
+    var(--el-fire),
+    var(--el-sun),
+    var(--el-water)
+  );
+}
+
+/* Líneas de horizonte y navegación con el degradado elemental. */
+.page-intro::after {
+  background: var(--el-gradient);
+  opacity: 0.85;
+}
+.desktop-nav a.active:after {
+  background: var(--el-gradient);
+}
+.world-strip {
+  border-top: 0;
+  position: relative;
+}
+.world-strip::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: var(--el-gradient);
+  opacity: 0.45;
+}
+.world-strip > span {
+  font-size: 11px;
+}
+
+/* Un elemento por tarjeta: Exploración = hielo, Naturaleza = vida, Libertad = arcano. */
+.feature-grid > :nth-child(1),
+.game-section:nth-of-type(1),
+.info-grid > :nth-child(1) {
+  --el: var(--el-ice);
+}
+.feature-grid > :nth-child(2),
+.game-section:nth-of-type(2),
+.info-grid > :nth-child(2) {
+  --el: var(--el-nature);
+}
+.feature-grid > :nth-child(3),
+.game-section:nth-of-type(3),
+.info-grid > :nth-child(3) {
+  --el: var(--el-arcane);
+}
+.info-grid > :nth-child(3) {
+  --el: var(--el-fire);
+}
+.feature-card .feature-icon {
+  color: var(--el);
+  border-color: color-mix(in srgb, var(--el) 45%, transparent);
+  background: color-mix(in srgb, var(--el) 12%, transparent);
+}
+.feature-card .card-index,
+.game-section .eyebrow {
+  color: var(--el);
+}
+.feature-card:hover {
+  border-color: color-mix(in srgb, var(--el) 55%, transparent);
+}
+.info-grid > .panel > svg {
+  color: var(--el);
+}
+.info-grid > a.panel:hover {
+  border-color: color-mix(in srgb, var(--el) 50%, transparent);
+}
+.game-section .landscape-frame {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--el) 25%, transparent);
+  border-radius: 10px;
+}
+
+/* La versión más reciente lleva un borde con el degradado elemental. */
+.tag.tag-latest {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(#1c2119, #1c2119) padding-box,
+    var(--el-gradient) border-box;
+  color: #eef4e4;
+}
+
+/* Diario de desarrollo: resúmenes a 3 líneas para tarjetas parejas. */
+.release-card p {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Categorías de publicaciones con color de elemento. */
+body .tag[data-cat] {
+  color: color-mix(in srgb, var(--cat, var(--el-nature)) 70%, white);
+  border-color: color-mix(in srgb, var(--cat, var(--el-nature)) 55%, transparent);
+  background: color-mix(in srgb, var(--cat, var(--el-nature)) 22%, #111410e6);
+}
+[data-cat="Noticias"] { --cat: var(--el-fire); }
+[data-cat="Novedades"] { --cat: var(--el-nature); }
+[data-cat="Curiosidades"] { --cat: var(--el-arcane); }
+[data-cat="Guías"] { --cat: var(--el-water); }
+[data-cat="Comunidad"] { --cat: var(--el-sun); }
+[data-cat="Otros"] { --cat: var(--el-earth); }
+
+body .eyebrow[data-cat] {
+  color: color-mix(in srgb, var(--cat, var(--accent)) 75%, white);
+}
+
+/* Tarjetas compactas: «Lo último» en inicio y publicaciones en comunidad. */
+.mini-section {
+  padding: 0 8.1% 92px;
+}
+.mini-section h2,
+.community-posts h2 {
+  font-size: 36px;
+  line-height: 1.2;
+  margin-top: 13px;
+  letter-spacing: -1.5px;
+}
+.mini-section .section-heading {
+  margin-bottom: 34px;
+}
+.mini-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+.mini-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  transition:
+    border-color 200ms,
+    transform 200ms;
+}
+.mini-card:hover {
+  border-color: #c3d8a155;
+  transform: translateY(-3px);
+}
+.mini-card-cover {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #1d241a;
+}
+.mini-card-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.mini-card-cover .tag {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+}
+.mini-card-cover .tag:not([data-cat]):not(.tag-latest) {
+  background-color: #111410e6;
+}
+.mini-card-body {
+  padding: 20px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+.mini-card-body h3 {
+  font-size: 19px;
+  letter-spacing: -0.4px;
+  line-height: 1.3;
+  margin: 0;
+}
+.mini-card-body p {
+  font-size: 13px;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.mini-card-body small {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: auto;
+  padding-top: 6px;
+}
+.community-posts {
+  margin-top: 80px;
+}
+.community-posts .section-heading {
+  margin-bottom: 30px;
+  align-items: end;
+}
+.mini-footer {
+  margin-top: 28px;
+  display: flex;
+  gap: 26px;
+  flex-wrap: wrap;
+}
+
+/* Galería automática: crece con cada versión y publicación. */
+.gallery-grid.auto {
+  grid-template-columns: repeat(3, 1fr);
+}
+.gallery-grid.auto > button:first-child {
+  grid-column: span 3;
+}
+.gallery-grid.auto > button:first-child img {
+  max-height: 560px;
+}
+.gallery-grid.auto > button:not(:first-child) img {
+  aspect-ratio: 16 / 9;
+  max-height: none;
+}
+.gallery-grid.auto > button {
+  cursor: zoom-in;
+  transition: border-color 200ms;
+}
+.gallery-grid.auto > button:hover {
+  border-color: #c3d8a155;
+}
+.gallery-grid.auto span {
+  align-items: center;
+  gap: 12px;
+}
+.gallery-grid.auto span small {
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.gallery-group-title {
+  margin: 56px 0 22px;
+  font-size: 22px;
+}
+.lightbox figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  max-width: 95%;
+}
+.lightbox figure img {
+  max-width: 100%;
+  max-height: 80vh;
+  border-radius: 8px;
+}
+.lightbox figcaption {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  font-size: 14px;
+  color: #dfe8d2;
+}
+.lightbox .lightbox-nav {
+  position: absolute;
+  top: 50%;
+  right: auto;
+  transform: translateY(-50%);
+}
+.lightbox .lightbox-nav.prev {
+  left: 20px;
+}
+.lightbox .lightbox-nav.next {
+  left: auto;
+  right: 20px;
+}
+.lightbox .lightbox-close {
+  top: 20px;
+  right: 20px;
+}
+.lightbox .lightbox-count {
+  position: absolute;
+  top: 28px;
+  left: 28px;
+  font-size: 12px;
+  color: #c8d3bb;
+}
+
+@media (max-width: 1100px) {
+  .mini-cards,
+  .gallery-grid.auto {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .gallery-grid.auto > button:first-child {
+    grid-column: span 2;
+  }
+  .mini-cards > :nth-child(3) {
+    display: none;
+  }
+}
+@media (max-width: 700px) {
+  .mini-section h2,
+  .community-posts h2 {
+    font-size: 28px;
+  }
+  .mini-section {
+    padding: 0 7% 70px;
+  }
+  .mini-cards,
+  .gallery-grid.auto {
+    grid-template-columns: 1fr;
+  }
+  .gallery-grid.auto > button:first-child {
+    grid-column: auto;
+  }
+  .mini-cards > :nth-child(3) {
+    display: flex;
+  }
+  /* Panel de última beta: botones a lo ancho e iguales. */
+  .latest-buttons {
+    flex-direction: column;
+  }
+  .latest-buttons .button,
+  .dev-panel > .button {
+    width: 100%;
+    justify-content: center;
+  }
+  .lightbox .lightbox-nav {
+    top: auto;
+    bottom: 20px;
+    transform: none;
+  }
+}

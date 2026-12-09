@@ -223,7 +223,10 @@ export function Publications({ admin = false }: { admin?: boolean }) {
                   ) : (
                     <FileText size={42} />
                   )}
-                  <span className="tag">
+                  <span
+                    className="tag"
+                    data-cat={post.status === "draft" ? undefined : post.category}
+                  >
                     {post.status === "draft" ? "BORRADOR" : post.category}
                   </span>
                 </div>
@@ -328,7 +331,7 @@ export function ArticleView({
       </div>
       <header className="post-article-heading">
         <div className="post-article-meta">
-          <span className="eyebrow">
+          <span className="eyebrow" data-cat={post.category}>
             {post.category}
             {post.status === "draft" ? " · BORRADOR" : ""}
           </span>

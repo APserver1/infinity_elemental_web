@@ -1,7 +1,13 @@
 import { createClient } from "@insforge/sdk";
+// La clave anónima es pública por diseño (viaja en el JavaScript que recibe cada
+// visitante; los permisos reales los imponen las políticas RLS). Tenerla aquí como
+// valor por defecto permite compilar en Netlify sin archivo .env ni variables.
+// Nunca pongas aquí la API key administrativa (ik_...).
+const DEFAULT_ANON_KEY =
+  "anon_5448c4040a7cf144b578e6bab534a7bdd2ccd175";
 export const backend = createClient({
   baseUrl: import.meta.env.VITE_INSFORGE_URL || "https://insforge.cineasta.org",
-  anonKey: import.meta.env.VITE_INSFORGE_ANON_KEY || undefined,
+  anonKey: import.meta.env.VITE_INSFORGE_ANON_KEY || DEFAULT_ANON_KEY,
 });
 export const MAX_BUILD_BYTES = 500 * 1024 * 1024;
 const PUBLIC_UPLOAD_BYTES = 90 * 1024 * 1024;
@@ -65,7 +71,8 @@ export type Asset = {
   release_id: string;
   name: string;
   platform: string;
-  url: string;
+  /** Solo la conoce el administrador al subir; el público la obtiene con ie_register_download. */
+  url?: string;
   size: number;
 };
 export function check<T>(result: { data: T; error: unknown }): T {
