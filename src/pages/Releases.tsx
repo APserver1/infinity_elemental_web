@@ -13,6 +13,7 @@ import {
   Requirements,
   LatestRelease,
 } from "../releases";
+import { LauncherSection, LauncherNudge } from "../launcher";
 export function Releases({ downloads = false }: { downloads?: boolean }) {
   const { items, loading, error, load } = useReleases();
   return (
@@ -26,9 +27,10 @@ export function Releases({ downloads = false }: { downloads?: boolean }) {
         }
       >
         {downloads
-          ? "Encuentra las versiones publicadas y los archivos para tu plataforma. Consulta sus notas antes de jugar."
+          ? "Descarga el launcher y juega siempre la última versión, o elige los archivos de una versión concreta."
           : "Conoce las novedades, las mejoras y los cambios del proyecto."}
       </PageIntro>
+      {downloads && <LauncherSection />}
       <div className="beta-notice" data-reveal="left">
         <Shield size={20} />
         <p>
@@ -38,7 +40,12 @@ export function Releases({ downloads = false }: { downloads?: boolean }) {
       </div>
       {downloads && (
         <div className="dev-panel" data-reveal="panel">
-          <span className="eyebrow">ÚLTIMA VERSIÓN</span>
+          <span className="eyebrow">DESCARGA MANUAL · ÚLTIMA VERSIÓN</span>
+          <p className="manual-note">
+            ¿Prefieres no usar el launcher? Descarga el archivo comprimido,
+            descomprímelo y abre el ejecutable. Tendrás que repetirlo con cada
+            versión nueva.
+          </p>
           <LatestRelease />
           <Requirements />
         </div>
@@ -157,6 +164,7 @@ export function ReleaseDetail() {
           <div className="markdown" data-reveal="copy">
             <ReactMarkdown>{release.content}</ReactMarkdown>
           </div>
+          <LauncherNudge />
           <div
             className="panel"
             data-reveal="rise"

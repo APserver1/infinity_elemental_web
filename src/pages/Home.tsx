@@ -3,7 +3,9 @@ import { Link } from "react-router-dom";
 import { ArrowUpRight, ArrowRight, Download, Box, Compass, Leaf, Layers, ChevronDown } from "lucide-react";
 import { LatestRelease } from "../releases";
 import { LatestReleaseCards, LatestPostCards } from "../media";
+import { LauncherButton, LauncherNudge, useLauncher } from "../launcher";
 export function Home() {
+  const launcher = useLauncher();
   return (
     <>
       <section className="hero">
@@ -89,13 +91,15 @@ export function Home() {
             es un nuevo comienzo.
           </p>
           <div className="hero-actions">
-            <Link className="button" to="/descargas">
-              <Download size={18} /> Descargar la beta{" "}
-              <ArrowUpRight size={17} />
-            </Link>
+            <LauncherButton launcher={launcher} />
             <Link className="button glass" to="/el-juego">
               Descubre el juego <ArrowRight size={18} />
             </Link>
+          </div>
+          <div className="hero-platforms">
+            <Download size={14} /> Launcher para Windows y Linux, con
+            actualizaciones automáticas ·{" "}
+            <Link to="/descargas#launcher">Más opciones</Link>
           </div>
           <div className="hero-meta">
             <span>
@@ -266,6 +270,7 @@ export function Home() {
             <span className="status-dot" /> ÚLTIMA BETA
           </span>
           <LatestRelease />
+          <LauncherNudge />
           <Link className="button glass" to="/descargas">
             Todas las versiones y requisitos <Download size={17} />
           </Link>
