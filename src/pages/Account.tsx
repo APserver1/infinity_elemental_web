@@ -4,6 +4,7 @@ import { ArrowRight, Box, LogOut, Shield, Check, LoaderCircle } from "lucide-rea
 import { backend, check, message } from "../backend";
 import { useAuth, authDestination } from "../auth";
 import { Notice, PageIntro } from "../components/ui";
+import { SkinPanel } from "../skin/SkinPanel";
 export function AuthPage({ register = false }: { register?: boolean }) {
   const auth = useAuth();
   const navigate = useNavigate();
@@ -445,6 +446,9 @@ export function ProfilePage() {
           <Check size={18} /> Guardar perfil
         </button>
       </form>
+      {auth.user && (
+        <SkinPanel userId={auth.user.id} nickname={auth.profile?.nickname} />
+      )}
       <button
         className="text-link logout"
         onClick={async () => {

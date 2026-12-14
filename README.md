@@ -26,6 +26,25 @@ npm run preview
 - Soporte: reportes asociados al usuario, pasos de reproducción y capturas privadas.
 - Publicaciones: tarjetas recientes, categorías y páginas completas con banner y autor. Editor visual exclusivo para administradores con formato por selección y secciones de texto/imágenes.
 
+## Skin del jugador
+
+En **Perfil → Tu skin** el jugador ve su skin en 360°, la pinta (también sobre
+el modelo 3D), carga un PNG de 64x64, lo descarga o vuelve a la predeterminada.
+La skin se guarda en `ie_player_skins` (`backend/010_player_skins.sql`): un PNG
+de 64x64 en base64 por cuenta, validado en el servidor. Solo el propio jugador
+la crea, cambia o borra; cualquier cuenta con sesión puede leerla (para mostrar
+skins de otros jugadores en el multijugador).
+
+El launcher usa la misma skin y se la pasa al juego al iniciar. El editor
+(`src/skin/skin-studio.js`) y la malla del visor (`src/skin/skin-model.js`) son
+los mismos archivos que en `launcher/src/skin/` del proyecto de Godot; si
+cambias uno, copia el otro.
+
+`scripts/test-player-skins.mjs` comprueba permisos, validación y las llamadas
+REST del launcher. `scripts/test-player-skins-web.mjs` prueba el editor en el
+navegador (necesita `npm run dev`). Ambos usan cuentas temporales
+`ie-test-skin-*@example.com` y las borran con `INSFORGE_API_KEY`.
+
 ## Redactar publicaciones
 
 Entra a **Publicaciones → Nueva publicación** con tu cuenta de administrador. Añade banner, título, subtítulo opcional, descripción y categoría. La cabecera mantiene la estructura de `screenshots/1.png`; la firma usa el nickname del autor al crear el artículo.

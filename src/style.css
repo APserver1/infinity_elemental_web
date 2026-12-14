@@ -1708,3 +1708,44 @@ input[type="file"]::file-selector-button {
     transition: none !important;
   }
 }
+
+/* Skin del jugador (perfil) */
+.skin-panel {
+  margin-top: 30px;
+}
+.skin-panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.skin-panel-head h2 {
+  margin: 0 0 8px;
+}
+.skin-panel-head p {
+  max-width: 420px;
+  margin: 0;
+  color: var(--muted);
+}
+.skin-panel-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.skin-status {
+  min-height: 1.3em;
+  margin: 16px 0 14px;
+  color: var(--muted);
+}
+.skin-status.error {
+  color: #ff9d8f;
+}
+.skin-studio-host {
+  --skin-accent: var(--accent);
+  --skin-panel: #22281f;
+  --skin-edge: #ffffff26;
+  --skin-text: #f5f7f1;
+  --skin-muted: var(--muted);
+  --skin-error: #ff9d8f;
+}
